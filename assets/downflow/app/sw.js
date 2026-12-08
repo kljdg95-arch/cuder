@@ -1,4 +1,0 @@
-const P='cuder-downflow-',C=P+'v21',F=["./", "./index.html","./extras.js","./ui.js", "./webshim.js", "./renderer.js", "../../shared/logo.svg","../../shared/app-i18n.js","../../js/config.js","../../shared/cuder-auth.js","../../shared/cuder-gate.js","./guide.html","../../shared/cuder-install.js"];
-self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith(P)&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{const q=e.request;if(q.method!=='GET'||new URL(q.url).origin!==location.origin)return;e.respondWith(caches.match(q).then(hit=>{const net=fetch(q).then(r=>{if(r.ok&&r.type==='basic'){const c=r.clone();caches.open(C).then(x=>x.put(q,c))}return r}).catch(()=>hit);e.waitUntil(net.catch(()=>{}));return hit||net}))});
